@@ -21,7 +21,7 @@ class MovieListTile extends StatelessWidget {
         child: Text('${movie.id}'),
       ),
       title: Text(movie.title),
-      subtitle: _buildStarRating(),
+      subtitle: _BuildStarRating(movie: movie),
       trailing: showDragHandle
           ? ReorderableDragStartListener(
               index: index,
@@ -32,7 +32,29 @@ class MovieListTile extends StatelessWidget {
   }
 
   /// 星評価を表示（score分だけ塗りつぶし星、残りは空の星）
-  Widget _buildStarRating() {
+  // Widget _buildStarRating() {
+  //   return Row(
+  //     mainAxisSize: MainAxisSize.min,
+  //     children: List.generate(5, (i) {
+  //       return Icon(
+  //         i < movie.score ? Icons.star : Icons.star_border,
+  //         color: Colors.amber,
+  //         size: 16,
+  //       );
+  //     }),
+  //   );
+  // }
+}
+
+class _BuildStarRating extends StatelessWidget {
+  const _BuildStarRating({
+    required this.movie,
+  });
+
+  final MovieModel movie;
+
+  @override
+  Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: List.generate(5, (i) {
